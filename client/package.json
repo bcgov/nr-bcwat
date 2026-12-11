@@ -38,6 +38,8 @@
         "vite-plugin-sri-gen": "^1.2.2"
     },
     "overrides": {
-        "@ranfdev/deepobj": "^1.0.4"
+        "@ranfdev/deepobj": "^1.0.4",
+        "glob": "^14.0.5",
+        "minimatch": "^11.0.7"
     }
 }
