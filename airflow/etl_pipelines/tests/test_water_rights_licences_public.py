@@ -141,9 +141,9 @@ def test_transform_data(
     fake_logger.warning.assert_not_called()
 
     assert len(pipeline._EtlPipeline__transformed_data.keys()) == 1
-    assert set(pipeline._EtlPipeline__transformed_data.keys()) == {"water-rights-licences-public"}
-    assert pipeline._EtlPipeline__transformed_data["water-rights-licences-public"]["truncate"]
-    assert pipeline._EtlPipeline__transformed_data["water-rights-licences-public"]["pkey"] == ["wrlp_id"]
+    assert set(pipeline._EtlPipeline__transformed_data.keys()) == {"water-rights-licences"}
+    assert pipeline._EtlPipeline__transformed_data["water-rights-licences"]["truncate"]
+    assert pipeline._EtlPipeline__transformed_data["water-rights-licences"]["pkey"] == ["wrlp_id"]
 
     expected_output =(
             pl.read_csv(
@@ -218,7 +218,7 @@ def test_transform_data(
     )
 
     plt.assert_frame_equal(
-        pipeline._EtlPipeline__transformed_data["water-rights-licences-public"]["df"],
+        pipeline._EtlPipeline__transformed_data["water-rights-licences"]["df"],
         expected_output,
         check_column_order=False,
         check_row_order=False
@@ -236,8 +236,8 @@ def test_transform_data(
         )
         .with_columns(
             geometry = st.from_geojson(pl.col("geometry")).st.set_srid(3005),
-            purpose_use = pl.when(pl.col("wls_wrl_sysid") == pl.lit(94887)).then(pl.lit("08A - test")).otherwise(pl.col("purpose_use")),
-            purpose_use_code = pl.when(pl.col("wls_wrl_sysid") == pl.lit(94887)).then(pl.lit("08A")).otherwise(pl.col("purpose_use_code"))
+            purpose_use = pl.when(pl.col("wls_wrl_sysid") == pl.lit(1344)).then(pl.lit("08A - test")).otherwise(pl.col("purpose_use")),
+            purpose_use_code = pl.when(pl.col("wls_wrl_sysid") == pl.lit(1344)).then(pl.lit("08A")).otherwise(pl.col("purpose_use_code"))
         )
         .cast(pipeline.expected_dtype[pipeline.databc_layer_name])
     )
@@ -251,16 +251,16 @@ def test_transform_data(
     fake_logger.error.assert_not_called()
 
     assert len(pipeline._EtlPipeline__transformed_data.keys()) == 2
-    assert set(pipeline._EtlPipeline__transformed_data.keys()) == {"water-rights-licences-public", "appurtenant_land"}
-    assert pipeline._EtlPipeline__transformed_data["water-rights-licences-public"]["truncate"]
-    assert pipeline._EtlPipeline__transformed_data["water-rights-licences-public"]["pkey"] == ["wrlp_id"]
+    assert set(pipeline._EtlPipeline__transformed_data.keys()) == {"water-rights-licences", "appurtenant_land"}
+    assert pipeline._EtlPipeline__transformed_data["water-rights-licences"]["truncate"]
+    assert pipeline._EtlPipeline__transformed_data["water-rights-licences"]["pkey"] == ["wrlp_id"]
     assert not pipeline._EtlPipeline__transformed_data["appurtenant_land"]["truncate"]
     assert pipeline._EtlPipeline__transformed_data["appurtenant_land"]["pkey"] == ["licence_no"]
 
     plt.assert_frame_equal(
         pipeline._EtlPipeline__transformed_data["appurtenant_land"]["df"],
         pl.DataFrame({
-            "licence_no": ["C132209"],
+            "licence_no": ["C035616"],
             "purpose": [["Stream Storage: Non-Power"]]
         })
     )
