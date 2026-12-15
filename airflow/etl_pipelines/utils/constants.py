@@ -614,7 +614,7 @@ WAP_DTYPE_SCHEMA ={
 }
 
 WRLP_NAME = "Water Rights Licences Public"
-WRLP_LAYER_NAME = "water-rights-licences-public"
+WRLP_LAYER_NAME = "water-rights-licences"
 WRLP_DESTINATION_TABLES = {
     "appurtenant_land": "bcwat_lic.licence_bc_app_land",
     WRLP_LAYER_NAME: "bcwat_lic.bc_water_rights_licences_public"
@@ -646,6 +646,7 @@ WRLP_DTYPE_SCHEMA = {
         'qty_units_diversion_max_rate':pl.String,
         'hydraulic_connectivity':pl.String,
         'permit_over_crown_land_number':pl.String,
+        "private_contact_info_ind": pl.String,
         'primary_licensee_name':pl.String,
         'address_line_1':pl.String,
         'address_line_2':pl.String,
@@ -662,7 +663,7 @@ WRLP_DTYPE_SCHEMA = {
 }
 
 WRAP_NAME = "Water Rights Applications Public"
-WRAP_LAYER_NAME = "water-rights-applications-public"
+WRAP_LAYER_NAME = "water-rights-applications-"
 WRAP_DESTINATION_TABLES = {
     WRAP_LAYER_NAME: "bcwat_lic.bc_water_rights_applications_public",
     "final_table" : "bcwat_lic.bc_wls_wrl_wra"
@@ -682,6 +683,7 @@ WRAP_DTYPE_SCHEMA = {
         "purpose_use": pl.String,
         "qty_diversion_max_rate": pl.Float64,
         "qty_units_diversion_max_rate": pl.String,
+        "private_contact_info_ind": pl.String,
         "primary_applicant_name": pl.String,
         "address_line_1": pl.String,
         "address_line_2": pl.String,

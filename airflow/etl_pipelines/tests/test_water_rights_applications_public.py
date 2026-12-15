@@ -108,12 +108,12 @@ def test_transform_data(
     fake_logger.warning.assert_not_called()
 
     assert len(pipeline._EtlPipeline__transformed_data.keys()) == 1
-    assert set(pipeline._EtlPipeline__transformed_data.keys()) == {"water-rights-applications-public"}
-    assert pipeline._EtlPipeline__transformed_data["water-rights-applications-public"]["pkey"] == ["wrap_id"]
-    assert pipeline._EtlPipeline__transformed_data["water-rights-applications-public"]["truncate"]
+    assert set(pipeline._EtlPipeline__transformed_data.keys()) == {"water-rights-applications-"}
+    assert pipeline._EtlPipeline__transformed_data["water-rights-applications-"]["pkey"] == ["wrap_id"]
+    assert pipeline._EtlPipeline__transformed_data["water-rights-applications-"]["truncate"]
 
     plt.assert_frame_equal(
-        pipeline._EtlPipeline__transformed_data["water-rights-applications-public"]["df"],
+        pipeline._EtlPipeline__transformed_data["water-rights-applications-"]["df"],
         (
             pl.read_csv(
                 "etl_pipelines/tests/test_constants/water_licence_csv/water_rights_applications_public_output.csv",
